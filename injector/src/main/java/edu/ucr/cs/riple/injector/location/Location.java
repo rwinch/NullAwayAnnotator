@@ -59,6 +59,8 @@ public abstract class Location {
     this.kind = kind;
     this.clazz = clazz;
     this.path = path;
+// FIXME: logging of locations processed
+//  System.out.println("Processing: " + path.toString());
   }
 
   /**
@@ -69,9 +71,7 @@ public abstract class Location {
    * @param json The JSON object containing the path and class values.
    */
   public Location(LocationKind kind, JsonObject json) {
-    this.kind = kind;
-    this.clazz = json.get("class").getAsString();
-    this.path = Paths.get(json.get("path").getAsString());
+    this(kind, Paths.get(json.get("path").getAsString()), json.get("class").getAsString());
   }
 
   /**
