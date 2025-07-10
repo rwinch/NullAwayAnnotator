@@ -35,6 +35,9 @@ public abstract class AnnotationChange implements ASTChange {
   public final Name annotationName;
 
   public AnnotationChange(Location location, Name annotation) {
+    if (location == null) {
+      throw new IllegalStateException("location is null");
+    }
     this.location = location;
     this.annotationName = annotation;
   }
@@ -59,7 +62,7 @@ public abstract class AnnotationChange implements ASTChange {
 
   @Override
   public String toString() {
-    return "annot: " + annotationName.simpleName + ", " + location.toString();
+    return "annot: " + annotationName.simpleName + ", " + location;
   }
 
   @Override
