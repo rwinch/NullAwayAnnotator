@@ -226,6 +226,7 @@ public class FieldRegistry extends Registry<ClassFieldRecord> {
         findRecordWithHashHint(node -> node.clazz.equals(clazz), ClassFieldRecord.hash(clazz));
     if (candidate == null) {
       // class not observed in source code.
+      System.out.println(clazz + " not found");
       return null;
     }
     return new OnClass(candidate.pathToSourceFile, candidate.clazz);
