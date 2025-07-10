@@ -77,7 +77,7 @@ public class Injector {
     // Start method does not support addition and deletion on same element. Should be split into
     // call for addition and deletion separately.
     Map<Path, List<ASTChange>> map =
-        changes.stream().collect(groupingBy(change -> change.getLocation().path));
+        changes.stream().filter(change -> change.getLocation() != null).collect(groupingBy(change -> change.getLocation().path));
     Set<FileOffsetStore> offsets = new HashSet<>();
     map.forEach(
         (path, changeList) -> {
@@ -152,7 +152,13 @@ public class Injector {
    * @return Offset changes of source file.
    */
   public Set<FileOffsetStore> addAnnotations(Set<AddAnnotation> requests) {
-    return this.start(requests);
+    try {
+        return this.start(requests);
+    }
+    catch (NullPointerException e) {
+        System.err.println("Oops: " + requests);
+        throw e;
+    }
   }
 
   /**
