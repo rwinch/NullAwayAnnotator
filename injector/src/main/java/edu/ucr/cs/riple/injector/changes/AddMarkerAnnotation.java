@@ -76,7 +76,7 @@ public class AddMarkerAnnotation extends AnnotationChange implements AddAnnotati
       return false;
     }
     AddMarkerAnnotation that = (AddMarkerAnnotation) o;
-    return location.equals(that.location) && annotationName.equals(that.annotationName);
+    return Objects.equals(location, that.location) && Objects.equals(annotationName, that.annotationName);
   }
 
   @Override
